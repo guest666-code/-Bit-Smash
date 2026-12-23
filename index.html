@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bit Smash</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0d0116" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1 id="titleText">BIT SMASH</h1>
+
+  <div class="crt-container">
+    <canvas id="gameCanvas" width="480" height="320"></canvas>
+
+    <!-- In-Game Quick Controls (visible while playing/paused) -->
+    <div id="hudButtons" class="hud-buttons hidden">
+      <button id="btnPause" class="hud-btn" aria-label="Pause / Duraklat">II</button>
+      <button id="btnHudSettings" class="hud-btn" aria-label="Settings / Ayarlar">⚙</button>
+    </div>
+
+    <!-- UI Overlay for Menus -->
+    <div id="uiOverlay" class="ui-overlay">
+
+      <!-- MAIN MENU -->
+      <div id="mainMenu" class="menu-screen active">
+        <h2 id="menuHeading">BIT SMASH</h2>
+        <p class="high-score-text"><span id="lblHighScore">YÜKSEK SKOR</span>: <span id="valHighScore">0</span></p>
+        <button id="btnStart" class="arcade-btn">BAŞLA</button>
+        <button id="btnUpgrades" class="arcade-btn">GÜÇLENDİRMELER</button>
+        <button id="btnSettings" class="arcade-btn">AYARLAR</button>
+      </div>
+
+      <!-- UPGRADES MENU (30 upgrades rendered dynamically by game.js) -->
+      <div id="upgradesMenu" class="menu-screen">
+        <h2 id="upgradesHeading">GÜÇLENDİRMELER</h2>
+        <p class="coins-text"><span id="lblCoins">JETON</span>: <span id="valCoins">0</span></p>
+        <div id="upgradesList" class="upgrades-list"></div>
+        <button id="btnUpgradesBack" class="arcade-btn back-btn">GERİ</button>
+      </div>
+
+      <!-- PAUSE MENU -->
+      <div id="pauseMenu" class="menu-screen">
+        <h2 id="pauseHeading" class="pause-title">DURAKLATILDI</h2>
+        <button id="btnResume" class="arcade-btn">DEVAM ET</button>
+        <button id="btnPauseSettings" class="arcade-btn">AYARLAR</button>
+        <button id="btnPauseMenu" class="arcade-btn back-btn">ANA MENÜ</button>
+      </div>
+
+      <!-- SETTINGS MENU (TR / EN switch via #btnLang) -->
+      <div id="settingsMenu" class="menu-screen">
+        <h2 id="settingsHeading">AYARLAR</h2>
+        <div class="setting-row">
+          <span id="lblSfx">Ses Efektleri</span>
+          <button id="btnToggleSfx" class="toggle-btn">ON</button>
+        </div>
+        <div class="setting-row">
+          <span id="lblBgm">Arka Plan Müziği</span>
+          <button id="btnToggleBgm" class="toggle-btn">ON</button>
+        </div>
+        <div class="setting-row">
+          <span id="lblLang">Dil</span>
+          <button id="btnLang" class="toggle-btn">TR</button>
+        </div>
+        <button id="btnSettingsBack" class="arcade-btn back-btn">GERİ</button>
+      </div>
+
+      <!-- WIN MENU -->
+      <div id="winMenu" class="menu-screen">
+        <h2 id="winHeading" class="win-title">KAZANDIN!</h2>
+        <p class="final-score"><span id="lblFinalScoreWin">SKOR</span>: <span id="valFinalScoreWin">0</span></p>
+        <button id="btnWinRestart" class="arcade-btn">TEKRAR OYNA</button>
+        <button id="btnWinMenu" class="arcade-btn">ANA MENÜ</button>
+      </div>
+
+      <!-- LOSE MENU -->
+      <div id="loseMenu" class="menu-screen">
+        <h2 id="loseHeading" class="lose-title">OYUN BİTTİ</h2>
+        <p class="final-score"><span id="lblFinalScoreLose">SKOR</span>: <span id="valFinalScoreLose">0</span></p>
+        <button id="btnLoseRestart" class="arcade-btn">TEKRAR DENE</button>
+        <button id="btnLoseMenu" class="arcade-btn">ANA MENÜ</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
