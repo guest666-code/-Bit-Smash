@@ -1,0 +1,21 @@
+{
+  "name": "Bit Smash",
+  "short_name": "BitSmash",
+  "description": "Neon mor siberpunk PWA Atari Breakout oyunu — 3 mod, 30 yükseltme, günlük görevler ve Firebase Top-5.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0116",
+  "theme_color": "#0d0116",
+  "lang": "tr",
+  "categories": ["games", "arcade"],
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

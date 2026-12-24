@@ -1,0 +1,305 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: #0d0116;
+  color: #f3e8ff;
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  touch-action: none;
+  padding: 12px;
+}
+
+#titleText {
+  font-size: 2.2rem;
+  color: #b026ff;
+  margin-bottom: 14px;
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.8), 0 0 24px rgba(157, 78, 221, 0.4);
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.crt-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background-color: #170426;
+  border: 3px solid #9D4EDD;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(176, 38, 255, 0.35), 0 12px 30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.crt-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 15;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  display: block;
+  background-color: #0d0116;
+  touch-action: none;
+}
+
+.hud-buttons {
+  position: absolute;
+  top: 28px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  z-index: 9;
+}
+
+.hud-buttons.hidden {
+  display: none;
+}
+
+.hud-btn {
+  width: 32px;
+  height: 26px;
+  background-color: rgba(34, 7, 56, 0.92);
+  color: #f3e8ff;
+  border: 1px solid #b026ff;
+  border-radius: 5px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.82rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(176, 38, 255, 0.45);
+}
+
+.hud-btn:hover {
+  background-color: #9D4EDD;
+}
+
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu-screen {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(13, 1, 22, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 10;
+}
+
+.menu-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+h2 {
+  font-size: 1.45rem;
+  color: #e879f9;
+  margin-bottom: 6px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(232, 121, 249, 0.5);
+}
+
+.win-title { color: #22c55e; }
+.lose-title { color: #f43f5e; }
+.pause-title { color: #c084fc; text-shadow: 0 0 12px rgba(192, 132, 252, 0.65); }
+
+.badge-row {
+  margin-bottom: 6px;
+}
+
+.combo-badge {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #9D4EDD;
+  background: #220738;
+  color: #e9d5ff;
+}
+
+.combo-badge.tier-neon { border-color: #38bdf8; color: #7dd3fc; }
+.combo-badge.tier-pro { border-color: #22c55e; color: #86efac; }
+.combo-badge.tier-cyber { border-color: #eab308; color: #fde047; }
+.combo-badge.tier-purplegod { border-color: #e879f9; color: #f5d0fe; box-shadow: 0 0 10px rgba(232, 121, 249, 0.6); }
+
+.mode-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mode-btn {
+  background: #220738;
+  color: #d8b4fe;
+  border: 1px solid #581c87;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #9D4EDD;
+  color: #fff;
+  border-color: #f0abfc;
+}
+
+.high-score-text, .coins-text, .final-score, .sub-badge-text {
+  font-size: 0.9rem;
+  color: #d8b4fe;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.mode-scores-strip {
+  font-size: 0.72rem;
+  color: #a855f7;
+  margin-bottom: 8px;
+}
+
+#valHighScore, #valCoins, #valCoinsQuest, #valFinalScoreWin, #valFinalScoreLose {
+  color: #eab308;
+  font-weight: bold;
+}
+
+.arcade-btn {
+  background-color: #9D4EDD;
+  color: #ffffff;
+  border: 1px solid #d8b4fe;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 3px 0;
+  width: 215px;
+  box-shadow: 0 3px 0 #581c87;
+}
+
+.arcade-btn:hover { background-color: #b026ff; }
+.arcade-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #581c87; }
+.quest-btn { border-color: #eab308; }
+.back-btn { background-color: #220738; border-color: #9D4EDD; margin-top: 8px; }
+
+.shop-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mini-btn {
+  background: #581c87;
+  color: #fff;
+  border: 1px solid #c084fc;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.danger-btn { background: #4c0519; border-color: #f43f5e; }
+
+.upgrades-list, .quests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  max-width: 350px;
+  max-height: 155px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.upgrade-item, .setting-row, .quest-item, .lb-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #220738;
+  border: 1px solid #581c87;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  width: 100%;
+  max-width: 340px;
+}
+
+.setting-row { margin: 2px 0; }
+
+.shop-btn, .toggle-btn, .claim-btn {
+  background-color: #9D4EDD;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 78px;
+}
+
+.shop-btn:disabled, .claim-btn:disabled {
+  background-color: #3b0764;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.diff-group { display: flex; gap: 4px; }
+.diff-btn {
+  background: #170426;
+  color: #d8b4fe;
+  border: 1px solid #581c87;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.diff-btn.active { background: #b026ff; color: #fff; }
+
+.streak-banner {
+  font-size: 0.78rem;
+  color: #fde047;
+  margin-bottom: 4px;
+}
+
+.quest-meta { display: flex; flex-direction: column; gap: 2px; }
+.quest-progress { font-size: 0.68rem; color: #c084fc; }
+.lb-rank { color: #eab308; margin-right: 6px; font-weight: bold; }
+.lb-score { color: #86efac; font-weight: bold; }
