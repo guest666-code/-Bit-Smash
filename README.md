@@ -11,7 +11,7 @@
 
 > **Purpleguy / SGM** imzalı, çevrimdışı çalışabilen (PWA), Web Audio sentezleyicili, 4 oyun modlu, 30 güçlendirmeli ve Firebase Firestore destekli neon atari deneyimi.
 
-<img width="1920" height="984" alt="Bit Smash MT Manager Screenshot" src="https://github.com/guest666-code/-Bit-Smash/issues/5#issue-7297820878" />
+<img width="1920" height="984" alt="Bit Smash MT Manager Screenshot" src="https://private-user-images.githubusercontent.com/291094578/760311253-7d18b88a-69e1-4c22-9136-87370fe77809.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTgzMTkyMjQsIm5iZiI6MTc5ODMxODkyNCwicGF0aCI6Ii8yOTEwOTQ1NzgvNzYwMzExMjUzLTdkMThiODhhLTY5ZTEtNGMyMi05MTM2LTg3MzcwZmU3NzgwOS5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMjI2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTIyNlQyMTAyMDRaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1jNjEzOTQwYzM4OGM3NDM1NTQ1YjQ4NjY2MjJhOTc0YTk5MzJlOWUxNmZhY2E0Mzg3NzNlODY0YzVjMTU0NjA0JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZqcGVnIn0.zdvv0IQoUX0uaO8NbtumkRdVnpimWKNYiM5bhNna6wg" />
 
 </div>
 
